@@ -55,7 +55,7 @@ public static class Model
         byte[] decodeddog = DecodeDogStream(prospectivehotdogstream);
         var tensor = new DenseTensor<byte>(decodeddog, new[] {1, 96, 96, 3});
 
-        var input = NamedOnnxValue.CreateFromTensor("image". tensor);
+        var input = NamedOnnxValue.CreateFromTensor("image", tensor);
         using var results = Session!.Run(new[] {input});
         var output = results.First(r => r.Name == "is_hotdog");
         return output.AsTensor<bool>()[0];

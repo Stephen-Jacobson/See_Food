@@ -20,4 +20,6 @@ app.UseAuthorization();
 
 app.MapControllers();
 
+Model.SetModel(Path.Combine(AppContext.BaseDirectory, "pretrained_model", "not_hotdog.onnx"));
+
 app.Run();
