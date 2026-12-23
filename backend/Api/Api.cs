@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using System.Runtime.ConstrainedExecution;
 using Microsoft.ML.OnnxRuntime;
 using SkiaSharp;
@@ -19,7 +20,7 @@ public static class Model
             throw new ArgumentException("Not a valid image");
         }
 
-        int size = Math.Min(photo.Width, photo.Height);
+        int side = Math.Min(photo.Width, photo.Height);
         int left = (photo.Width - side) / 2;
         int top = (photo.Height - side) / 2;
 
@@ -33,7 +34,19 @@ public static class Model
             new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Linear));
 
         byte[] decodeddog = new byte[96 * 96 * 3];
-        // TODO: fill decoded dog with pixels from smalldog
+        
+        for (int y = 0; y < 96; y++)
+        {
+            for (int x = 0; x < 96; x++)
+            {
+                SKColor colour = smalldog.GetPixel(x,y);
+                int i = (y * 96 + x) * 3;
+                decodeddog[i] = colour.Red;
+                decodeddog[i+1] = colour.Green;
+                decodeddog[i+2] = colour.Blue;
+            }
+        }
+
         return decodeddog;
 
     }
